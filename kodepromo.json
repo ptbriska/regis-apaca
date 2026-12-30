@@ -1,0 +1,29 @@
+{
+  "promos": [
+    {
+      "kode": "APACA10",
+      "aktif": true,
+      "tipe": "nominal",
+      "nilai": 25000,
+      "minimal_belanja": 100000,
+      "keterangan": "Potongan Rp 25.000"
+    },
+    {
+      "kode": "HEMAT15",
+      "aktif": true,
+      "tipe": "persen",
+      "nilai": 15,
+      "maks_potongan": 100000,
+      "minimal_belanja": 150000,
+      "keterangan": "Diskon 15% (maks. Rp 100.000)"
+    },
+    {
+      "kode": "GRATIS100",
+      "aktif": false,
+      "tipe": "nominal",
+      "nilai": 99999999,
+      "minimal_belanja": 0,
+      "keterangan": "Nonaktif (contoh status mati)"
+    }
+  ]
+}
