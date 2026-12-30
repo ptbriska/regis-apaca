@@ -39,10 +39,15 @@ body::before {
     100% { transform: scale(1.1); opacity: 1; }
 }
 
+@keyframes rotateGlow {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
 .container {
     position: relative;
     z-index: 1;
-    background: #ffffff; /* Diubah menjadi putih solid agar menyatu dengan background logo */
+    background: #ffffff;
     width: 100%;
     max-width: 760px;
     padding: 40px;
@@ -57,15 +62,15 @@ body::before {
     object-fit: cover;
     object-position: center;
     display: block;
-    margin: 0 auto -15px auto; /* Tarik rapat ke teks judul di bawahnya */
+    margin: 0 auto -15px auto;
     position: relative;
-    z-index: 1; /* Posisi layer di bawah teks */
+    z-index: 1;
 }
 
 .header h2,
 .header p {
     position: relative;
-    z-index: 2; /* Posisi layer paling atas agar tidak tertutup putihnya logo */
+    z-index: 2;
 }
 
 .header {
@@ -145,7 +150,7 @@ input[readonly] {
    ========================================================= */
 .tabs-container {
     display: flex;
-    flex-wrap: wrap; /* Memaksa tombol turun ke baris bawah jika ruangnya habis */
+    flex-wrap: wrap;
     gap: 8px;
     margin-bottom: 16px;
 }
@@ -245,7 +250,6 @@ input[readonly] {
     color: #1e293b;
 }
 
-/* Conflict Guard: State saat didisable oleh Bundling */
 .checkbox-item.disabled-by-bundle {
     opacity: 0.4;
     pointer-events: none;
@@ -308,19 +312,76 @@ input[readonly] {
 }
 
 /* =========================================================
+   KODE PROMO
+   ========================================================= */
+.promo-row {
+    display: flex;
+    gap: 10px;
+    align-items: stretch;
+}
+
+.promo-row input[type="text"] {
+    flex: 1;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.btn-promo,
+.btn-promo-clear {
+    padding: 0 20px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    border: none;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+}
+
+.btn-promo {
+    background: #1e293b;
+    color: #ffffff;
+}
+
+.btn-promo:hover {
+    background: #0f172a;
+}
+
+.btn-promo-clear {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+}
+
+.btn-promo-clear:hover {
+    background: #fecaca;
+}
+
+.promo-message {
+    display: block;
+    margin-top: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.promo-success { color: #059669; }
+.promo-error { color: #dc2626; }
+
+/* =========================================================
    TOTAL BOX & DYNAMIC SUMMARY (SPLIT 2 KOLOM)
    ========================================================= */
 .total-box {
     background: linear-gradient(135deg, #1a0004 0%, #4a000b 100%);
     border-radius: 20px;
     padding: 24px 30px;
-    margin: 30px 0;
+    margin: 24px 0 30px;
     color: #ffffff;
     box-shadow: 0 15px 35px rgba(74, 0, 11, 0.5);
     position: relative;
     overflow: hidden;
     border: 1px solid rgba(255, 128, 128, 0.2);
-    align-items: center; /* Untuk row flex */
+    align-items: center;
 }
 
 .total-box::before {
@@ -335,7 +396,6 @@ input[readonly] {
     animation: rotateGlow 10s linear infinite;
 }
 
-/* Kolom Kiri: Summary */
 .total-summary {
     text-align: left;
     border-right: 1px solid rgba(255, 255, 255, 0.2);
@@ -352,10 +412,18 @@ input[readonly] {
     font-weight: 600;
 }
 
-/* Kolom Kanan: Harga */
 .total-amount-wrapper {
     text-align: right;
     padding-left: 10px;
+    position: relative;
+    z-index: 2;
+}
+
+.subtotal-line {
+    font-size: 0.85rem;
+    color: #fecaca;
+    margin-top: 6px;
+    font-weight: 600;
 }
 
 .total-box h3 {
@@ -365,8 +433,6 @@ input[readonly] {
     text-transform: uppercase;
     letter-spacing: 1.5px;
     font-weight: 700;
-    position: relative;
-    z-index: 2;
 }
 
 .total-box h2 {
@@ -375,8 +441,6 @@ input[readonly] {
     font-size: 2.5rem;
     font-weight: 800;
     text-shadow: 0 0 20px rgba(255, 77, 77, 0.6);
-    position: relative;
-    z-index: 2;
 }
 
 /* =========================================================
@@ -422,7 +486,7 @@ input[readonly] {
     font-size: 1.3rem;
     font-weight: 800;
     font-style: italic;
-    color: #fbbf24; /* Warna Emas Mandiri */
+    color: #fbbf24;
     margin-bottom: 8px;
     letter-spacing: -0.5px;
 }
@@ -495,14 +559,13 @@ input[readonly] {
    ========================================================= */
 @media (max-width: 600px) {
     .row { flex-direction: column; gap: 0; }
-    
-    /* Timpa gap dari row-flex agar form group jaraknya rapi di HP */
+    .promo-row { flex-direction: column; }
+
     .form-group.row .col { margin-bottom: 16px; }
     .form-group.row .col:last-child { margin-bottom: 0; }
 
     .container { padding: 24px; border-radius: 16px; }
-    
-    /* Penyesuaian Total Box di HP (Susun Vertikal) */
+
     .total-box { align-items: flex-start; padding: 20px; }
     .total-summary { 
         border-right: none; 
@@ -514,6 +577,6 @@ input[readonly] {
     }
     .total-amount-wrapper { text-align: left; padding-left: 0; }
     .total-box h2 { font-size: 2rem; }
-    
+
     .bank-number { font-size: 1.3rem; letter-spacing: 2px; }
 }
