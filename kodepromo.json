@@ -2,7 +2,7 @@
   "promos": [
     {
       "kode": "APACA10",
-      "aktif": true,
+      "aktif": false,
       "tipe": "nominal",
       "nilai": 25000,
       "minimal_belanja": 100000,
@@ -10,7 +10,7 @@
     },
     {
       "kode": "HEMAT15",
-      "aktif": true,
+      "aktif": false,
       "tipe": "persen",
       "nilai": 15,
       "maks_potongan": 100000,
