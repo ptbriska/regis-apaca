@@ -1,6 +1,7 @@
 // URL Web App Google Apps Script (GAS) APACA Consulting
 const GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxhJ29sqa5M92O6Xfh1UOo1W7TfKh8BiM2BEnaGtgCPMG4OcBLX7C1rGCTrVtn4au6_/exec";
 
+
 // Variabel Global untuk menyimpan data produk & promo
 let globalSingleModulesMap = new Map();
 let globalPromoList = [];
