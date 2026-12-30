@@ -10,7 +10,6 @@
         
         * { box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
         
-        /* TAMPILAN DIGITAL (LAYAR) */
         body { 
             background: radial-gradient(circle at 50% 50%, #4a000b 0%, #1a0004 50%, #0a0002 100%);
             margin: 0; 
@@ -49,7 +48,6 @@
             overflow: hidden;
         }
 
-        /* Watermark Digital */
         .receipt-card::after {
             content: 'VERIFIED';
             position: absolute;
@@ -64,7 +62,6 @@
             letter-spacing: 10px;
         }
 
-        /* Kop Surat */
         .kop-surat {
             display: flex; align-items: center; justify-content: space-between;
             border-bottom: 3px double #b30012; 
@@ -88,7 +85,6 @@
         .title-receipt h3 { margin: 0; color: #0f172a; text-transform: uppercase; letter-spacing: 1.5px; font-weight: 800; font-size: 1.3rem; }
         .title-receipt p { margin: 8px 0 0; font-size: 0.9rem; color: #64748b; font-weight: 500; }
 
-        /* Highlight Box Kode Akses Futuristik */
         .access-box {
             background: linear-gradient(135deg, #fff0f2 0%, #ffffff 100%);
             border: 2px dashed #e60026;
@@ -109,20 +105,17 @@
             text-shadow: 0 2px 10px rgba(230,0,38,0.2);
         }
 
-        /* Tabel Rekap Data */
         .table-data { width: 100%; border-collapse: collapse; margin-bottom: 30px; position: relative; z-index: 2; }
         .table-data td { padding: 14px 10px; border-bottom: 1px solid #e2e8f0; font-size: 0.95rem; }
         .table-data td.label { font-weight: 600; color: #475569; width: 35%; }
         .table-data td.value { color: #0f172a; font-weight: 500; }
         .table-data tr:last-child td { border-bottom: none; }
 
-        /* Tanda Tangan Section */
         .ttd-section { display: flex; justify-content: flex-end; margin-top: 40px; position: relative; z-index: 2; }
         .ttd-box { text-align: center; width: 250px; }
         .ttd-box p { margin: 0; font-size: 0.95rem; color: #334155; }
         .ttd-space { height: 80px; position: relative; }
         
-        /* Stempel Digital Buatan (Opsional) */
         .ttd-space::after {
             content: 'APACA CONSULTING';
             position: absolute;
@@ -137,7 +130,6 @@
 
         .ttd-nama { font-weight: 800; text-decoration: underline; color: #0f172a; margin-top: 5px; font-size: 1.05rem; }
 
-        /* Tombol Aksi */
         .action-buttons {
             display: flex; gap: 15px; justify-content: center; margin-top: 40px; position: relative; z-index: 2;
         }
@@ -157,9 +149,6 @@
         }
         .btn-home:hover { background: #e2e8f0; color: #0f172a; }
 
-        /* =========================================================
-           TAMPILAN CETAK (PRINT & PDF) - BERSIH & FORMAL
-           ========================================================= */
         @media print {
             body { background: #ffffff; padding: 0; min-height: auto; }
             body::before { display: none; }
@@ -173,7 +162,7 @@
             .access-box span, .access-box h1 { color: #000; text-shadow: none; }
             .table-data td { border-bottom: 1px solid #000; color: #000; padding: 10px; }
             .table-data td.label, .table-data td.value { color: #000; }
-            .receipt-card::after { display: none; } /* Hapus watermark abu-abu besar saat cetak */
+            .receipt-card::after { display: none; }
             .ttd-space::after { border-color: rgba(0,0,0,0.2); color: rgba(0,0,0,0.2); }
         }
     </style>
@@ -181,7 +170,6 @@
 <body>
 
     <div class="receipt-card">
-        <!-- Kop Surat -->
         <div class="kop-surat">
             <img src="logo.png" alt="Logo APACA Consulting" class="kop-logo" onerror="this.style.display='none'">
             <div class="kop-info">
@@ -195,13 +183,11 @@
             <p id="tglTransaksi">Tanggal: -</p>
         </div>
 
-        <!-- Kode Akses Utama -->
         <div class="access-box">
             <span>KODE AKSES UTAMA ANDA</span>
             <h1 id="accessKeyDisplay">PATS-XXXX-XXXX</h1>
         </div>
 
-        <!-- Detail Data Pendaftar & Pembayaran -->
         <table class="table-data">
             <tr>
                 <td class="label">Nama Lengkap</td>
@@ -219,17 +205,20 @@
                 <td class="label">Modul Diizinkan (Kode)</td>
                 <td class="value" style="font-family: 'Space Mono', monospace; font-weight: 700; color: #b30012; font-size: 0.9rem;" id="modulDisplay">-</td>
             </tr>
+            <tr id="promoRow" style="display: none;">
+                <td class="label">Kode Promo / Potongan</td>
+                <td class="value" style="color: #059669; font-weight: 700;" id="promoDisplay">-</td>
+            </tr>
             <tr>
                 <td class="label">Total Pembayaran</td>
                 <td class="value" style="font-weight: 800; font-size: 1.2rem;" id="totalDisplay">Rp 0</td>
             </tr>
             <tr>
                 <td class="label">Status Akses</td>
-                <td class="value" style="color: #10b981; font-weight: 800; letter-spacing: 0.5px;" id="statusDisplay">LUNAS / VERIFIED</td>
+                <td class="value" style="color: #10b981; font-weight: 800; letter-spacing: 0.5px;" id="statusDisplay">MENUNGGU VERIFIKASI</td>
             </tr>
         </table>
 
-        <!-- Area Tanda Tangan -->
         <div class="ttd-section">
             <div class="ttd-box">
                 <p id="kotaTglTtd">Makassar, -</p>
@@ -240,7 +229,6 @@
             </div>
         </div>
 
-        <!-- Tombol Aksi -->
         <div class="action-buttons">
             <button class="btn btn-print" onclick="window.print()">
                 <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
@@ -252,7 +240,6 @@
 
     <script>
         document.addEventListener("DOMContentLoaded", () => {
-            // Ambil data pendaftaran dari sessionStorage
             const rawData = sessionStorage.getItem("pats_receipt_data");
             if (!rawData) {
                 alert("Data kwitansi tidak ditemukan. Anda akan diarahkan kembali ke form.");
@@ -260,25 +247,44 @@
                 return;
             }
 
-            const data = JSON.parse(rawData);
+            let data;
+            try {
+                data = JSON.parse(rawData);
+            } catch {
+                sessionStorage.removeItem("pats_receipt_data");
+                window.location.href = "index.html";
+                return;
+            }
+
             const now = new Date();
-            const options = { year: 'numeric', month: 'long', day: 'numeric' };
-            const tglFormatted = now.toLocaleDateString('id-ID', options);
+            const options = { year: "numeric", month: "long", day: "numeric" };
+            const tglFormatted = now.toLocaleDateString("id-ID", options);
+            const formatter = new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", minimumFractionDigits: 0 });
 
-            // Isikan data ke HTML
-            document.getElementById("tglTransaksi").innerText = `Tanggal: ${tglFormatted}`;
-            document.getElementById("kotaTglTtd").innerText = `Makassar, ${tglFormatted}`;
-            document.getElementById("accessKeyDisplay").innerText = data.access_key;
-            document.getElementById("namaDisplay").innerText = data.nama;
-            document.getElementById("kontakDisplay").innerText = `${data.email} / ${data.whatsapp}`;
-            document.getElementById("instansiDisplay").innerText = `${data.instansi} (${data.lokasi})`;
-            document.getElementById("modulDisplay").innerText = `[ ${data.modul_diizinkan} ]`;
-            
-            const totalFormatter = new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", minimumFractionDigits: 0 });
-            document.getElementById("totalDisplay").innerText = totalFormatter.format(data.total_bayar);
+            document.getElementById("tglTransaksi").textContent = `Tanggal: ${tglFormatted}`;
+            document.getElementById("kotaTglTtd").textContent = `Makassar, ${tglFormatted}`;
+            document.getElementById("accessKeyDisplay").textContent = data.access_key || "PATS-XXXX-XXXX";
+            document.getElementById("namaDisplay").textContent = data.nama || "-";
+            document.getElementById("kontakDisplay").textContent = `${data.email || "-"} / ${data.whatsapp || "-"}`;
+            document.getElementById("instansiDisplay").textContent = `${data.instansi || "-"} (${data.lokasi || "-"})`;
+            document.getElementById("modulDisplay").textContent = `[ ${data.modul_diizinkan || "-"} ]`;
 
-            if (data.total_bayar === 0) {
-                document.getElementById("statusDisplay").innerText = "GRATIS / ACCESS GRANTED";
+            const potongan = Number(data.potongan_promo) || 0;
+            if (data.kode_promo || potongan > 0) {
+                document.getElementById("promoRow").style.display = "table-row";
+                document.getElementById("promoDisplay").textContent = `${data.kode_promo || "PROMO"} (-${formatter.format(potongan)})`;
+            }
+
+            const totalBayar = Number(data.total_bayar) || 0;
+            document.getElementById("totalDisplay").textContent = formatter.format(totalBayar);
+
+            const statusEl = document.getElementById("statusDisplay");
+            if (totalBayar === 0) {
+                statusEl.textContent = "GRATIS / ACCESS GRANTED";
+                statusEl.style.color = "#10b981";
+            } else {
+                statusEl.textContent = "MENUNGGU VERIFIKASI";
+                statusEl.style.color = "#d97706";
             }
         });
     </script>
