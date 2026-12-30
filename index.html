@@ -82,32 +82,33 @@
                 <!-- BAGIAN SINGLE MODULE -->
                 <div class="form-group">
                     <label class="module-label" style="font-weight: 700; margin-bottom: 10px; display: block;">Pilih Single Module (Satuan)</label>
-                    
-                    <!-- Ini yang akan menjadi barisan "kapsul" filter dari JavaScript -->
                     <div id="singleTabsContainer" class="tabs-container"></div>
-                    
-                    <!-- Kotak putih besar yang berisi list checkbox -->
-                    <div class="checkbox-group module-list-container" id="singleModulesContainer">
-                        <!-- Checkbox di-generate oleh JavaScript di sini -->
-                    </div>
+                    <div class="checkbox-group module-list-container" id="singleModulesContainer"></div>
                 </div>
 
                 <!-- BAGIAN PAKET BUNDLING -->
                 <div class="form-group">
                     <label class="module-label" style="font-weight: 700; margin-bottom: 10px; display: block;">Pilih Paket Bundling (Rekomendasi Hemat)</label>
-                    
-                    <!-- Ini yang akan menjadi barisan "kapsul" filter dari JavaScript -->
                     <div id="bundlingTabsContainer" class="tabs-container"></div>
-                    
-                    <!-- Kotak putih besar yang berisi list checkbox -->
-                    <div class="checkbox-group module-list-container" id="bundlingModulesContainer">
-                        <!-- Checkbox di-generate oleh JavaScript di sini -->
-                    </div>
+                    <div class="checkbox-group module-list-container" id="bundlingModulesContainer"></div>
                 </div>
             </div>
 
             <!-- ================= TOTAL & PEMBAYARAN ================= -->
             <div class="form-section checkout-section">
+
+                <!-- KODE PROMO -->
+                <div class="form-group promo-section">
+                    <label for="kodePromoInput">Kode Promo (Opsional)</label>
+                    <div class="promo-row">
+                        <input type="text" id="kodePromoInput" name="kode_promo_input" placeholder="Masukkan kode promo (mis. APACA10)" autocomplete="off">
+                        <button type="button" id="btnApplyPromo" class="btn-promo">Pakai</button>
+                        <button type="button" id="btnClearPromo" class="btn-promo-clear" style="display: none;">Hapus</button>
+                    </div>
+                    <small id="promoMessage" class="promo-message"></small>
+                    <input type="hidden" id="kodePromoValue" name="kode_promo" value="">
+                    <input type="hidden" id="potonganPromoValue" name="potongan_promo" value="0">
+                </div>
                 
                 <div class="total-box row">
                     <div class="col total-summary" id="orderSummaryContainer">
@@ -115,6 +116,9 @@
                     </div>
                     <div class="col total-amount-wrapper">
                         <h3>TOTAL YANG HARUS DIBAYAR:</h3>
+                        <div id="subtotalRow" class="subtotal-line" style="display: none;">
+                            Subtotal: <span id="subtotalDisplay">Rp 0</span> | Diskon: <span id="diskonDisplay">Rp 0</span>
+                        </div>
                         <h2 id="totalDisplay">Rp 0</h2>
                         <input type="hidden" id="totalValue" name="total_bayar" value="0">
                     </div>
